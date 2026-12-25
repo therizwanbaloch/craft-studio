@@ -1,0 +1,808 @@
+{
+  "users": [
+    {
+      "id": "usr-demo-1",
+      "name": "Nadia Rahman",
+      "email": "nadia.sample@example.com",
+      "passwordHash": "$2b$10$ZwkGnfjRAcvRqpL9l7ZxQuavlRVLU.NToe5JVzvE3f.tVlwzyQflS",
+      "phone": "+1 (555) 234-8910",
+      "address": {
+        "street": "418 Maple Terrace",
+        "city": "Portland",
+        "postalCode": "97205",
+        "country": "United States"
+      },
+      "role": "customer",
+      "isActive": true,
+      "cart": [],
+      "createdAt": "2026-11-13T15:33:30.038Z",
+      "updatedAt": "2026-12-15T15:33:30.038Z"
+    },
+    {
+      "id": "usr-demo-2",
+      "name": "Daniel Brooks",
+      "email": "daniel.sample@example.com",
+      "passwordHash": "$2b$10$ZwkGnfjRAcvRqpL9l7ZxQuavlRVLU.NToe5JVzvE3f.tVlwzyQflS",
+      "phone": "+1 (555) 892-1140",
+      "address": {
+        "street": "92 Linden Avenue",
+        "city": "Seattle",
+        "postalCode": "98109",
+        "country": "United States"
+      },
+      "role": "customer",
+      "isActive": true,
+      "cart": [],
+      "createdAt": "2026-11-27T15:33:30.038Z",
+      "updatedAt": "2026-12-19T15:33:30.038Z"
+    },
+    {
+      "id": "usr-demo-3",
+      "name": "Claire Bennett",
+      "email": "claire.sample@example.com",
+      "passwordHash": "$2b$10$ZwkGnfjRAcvRqpL9l7ZxQuavlRVLU.NToe5JVzvE3f.tVlwzyQflS",
+      "phone": "+1 (555) 643-7721",
+      "address": {
+        "street": "1507 Birch Lane",
+        "city": "Austin",
+        "postalCode": "78704",
+        "country": "United States"
+      },
+      "role": "customer",
+      "isActive": true,
+      "cart": [],
+      "createdAt": "2026-12-13T15:33:30.038Z",
+      "updatedAt": "2026-12-23T15:33:30.038Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-home-decor",
+      "name": "Home Decor",
+      "slug": "home-decor",
+      "description": "Wheel-thrown ceramics, handwoven vessels, and quiet tabletop objects shaped for warm living spaces.",
+      "image": "/src/assets/images/product_ceramic_vase_1798212399972.jpg",
+      "isActive": true,
+      "createdAt": "2026-09-26T15:33:30.038Z",
+      "updatedAt": "2026-12-05T15:33:30.038Z"
+    },
+    {
+      "id": "cat-handmade-gifts",
+      "name": "Handmade Gifts",
+      "slug": "handmade-gifts",
+      "description": "Thoughtfully boxed studio keepsakes pairing beeswax candles, ceramic mugs, and botanical care.",
+      "image": "/src/assets/images/product_gift_box_1798212400596.jpg",
+      "isActive": true,
+      "createdAt": "2026-09-28T15:33:30.038Z",
+      "updatedAt": "2026-12-10T15:33:30.038Z"
+    },
+    {
+      "id": "cat-jewelry",
+      "name": "Jewelry & Accessories",
+      "slug": "jewelry-accessories",
+      "description": "Hammered brass pieces and sculpted ring dishes crafted in small numbered studio runs.",
+      "image": "/src/assets/images/product_brass_jewelry_1798212399978.jpg",
+      "isActive": true,
+      "createdAt": "2026-10-01T15:33:30.038Z",
+      "updatedAt": "2026-12-15T15:33:30.038Z"
+    },
+    {
+      "id": "cat-art",
+      "name": "Art & Paintings",
+      "slug": "art-paintings",
+      "description": "Textured mineral plaster reliefs and original framed studies in warm earth and ivory pigments.",
+      "image": "/src/assets/images/product_linen_art_1798212400024.jpg",
+      "isActive": true,
+      "createdAt": "2026-10-04T15:33:30.038Z",
+      "updatedAt": "2026-12-17T15:33:30.038Z"
+    },
+    {
+      "id": "cat-customized",
+      "name": "Customized Crafts",
+      "slug": "customized-crafts",
+      "description": "Made-to-order ceramics, bespoke gift editions, and monogrammed studio heirlooms.",
+      "image": "/src/assets/images/product_gift_box_1798212400596.jpg",
+      "isActive": true,
+      "createdAt": "2026-10-06T15:33:30.038Z",
+      "updatedAt": "2026-12-19T15:33:30.038Z"
+    },
+    {
+      "id": "cat-decorative",
+      "name": "Decorative Items",
+      "slug": "decorative-items",
+      "description": "Tactile woven baskets, trays, and natural fiber accents for shelves and sunlit entryways.",
+      "image": "/src/assets/images/product_woven_basket_1798212399847.jpg",
+      "isActive": true,
+      "createdAt": "2026-10-08T15:33:30.038Z",
+      "updatedAt": "2026-12-20T15:33:30.038Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-amphora-vase",
+      "name": "Speckled Terracotta Amphora Vase",
+      "slug": "speckled-terracotta-amphora-vase",
+      "description": "Hand-thrown on a slow kick wheel from warm iron-rich stoneware clay. The lower body is carved with soft vertical fluting before receiving a matte oatmeal glaze that breaks delicately into muted terracotta along the rim and twin handles. Ideal for dried branches or standing alone as a sculptural centerpiece.",
+      "price": 88,
+      "categoryId": "cat-home-decor",
+      "images": [
+        "/src/assets/images/product_ceramic_vase_1798212399972.jpg",
+        "/src/assets/images/hero_craft_studio_1798212398951.jpg"
+      ],
+      "stock": 14,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "sku": "CCS-HD-101",
+      "tags": [
+        "ceramic",
+        "vase",
+        "terracotta",
+        "stoneware",
+        "wheel-thrown",
+        "decor"
+      ],
+      "dimensions": "24 cm H × 16 cm W",
+      "materials": "Iron-speckled stoneware, matte ash glaze",
+      "createdAt": "2026-11-10T15:33:30.038Z",
+      "updatedAt": "2026-12-23T15:33:30.038Z"
+    },
+    {
+      "id": "prod-rattan-basket",
+      "name": "Woven Rattan & Cotton Cord Basket",
+      "slug": "woven-rattan-cotton-cord-basket",
+      "description": "Intricately plaited by hand using natural rattan reed interlaced with unbleached cotton cord. Features reinforced wrapped handles and a steady flat base built for rolled linens, throws, or hearthside storage. Every basket takes nearly six hours to weave.",
+      "price": 64,
+      "categoryId": "cat-decorative",
+      "images": [
+        "/src/assets/images/product_woven_basket_1798212399847.jpg",
+        "/src/assets/images/hero_craft_studio_1798212398951.jpg"
+      ],
+      "stock": 9,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "sku": "CCS-DI-204",
+      "tags": [
+        "basket",
+        "woven",
+        "rattan",
+        "storage",
+        "linen",
+        "natural"
+      ],
+      "dimensions": "32 cm Dia × 22 cm H",
+      "materials": "Natural rattan, unbleached cotton cord",
+      "createdAt": "2026-11-15T15:33:30.038Z",
+      "updatedAt": "2026-12-21T15:33:30.038Z"
+    },
+    {
+      "id": "prod-plaster-relief",
+      "name": "Arched Mineral Plaster Relief",
+      "slug": "arched-mineral-plaster-relief",
+      "description": "An original layered relief artwork hand-troweled with natural lime plaster and raw ochre pigment on archival linen panel. Finished inside a slim mitered white oak float frame ready to hang vertically or lean effortlessly on a console shelf.",
+      "price": 195,
+      "categoryId": "cat-art",
+      "images": [
+        "/src/assets/images/product_linen_art_1798212400024.jpg",
+        "/src/assets/images/hero_craft_studio_1798212398951.jpg"
+      ],
+      "stock": 4,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "sku": "CCS-AP-309",
+      "tags": [
+        "art",
+        "wall art",
+        "plaster",
+        "relief",
+        "framed",
+        "minimalist"
+      ],
+      "dimensions": "48 cm W × 64 cm H",
+      "materials": "Lime plaster, earth pigment, solid white oak frame",
+      "createdAt": "2026-11-20T15:33:30.038Z",
+      "updatedAt": "2026-12-22T15:33:30.038Z"
+    },
+    {
+      "id": "prod-brass-earring-set",
+      "name": "Hammered Brass & Dish Gift Set",
+      "slug": "hammered-brass-dish-gift-set",
+      "description": "Hand-forged solid brass drop earrings paired with a minimalist signet band and a pinch-formed speckled stoneware ring dish. Each brass disc is individually planished so it catches warm ambient light with a gentle matte luster.",
+      "price": 76,
+      "categoryId": "cat-jewelry",
+      "images": [
+        "/src/assets/images/product_brass_jewelry_1798212399978.jpg",
+        "/src/assets/images/product_gift_box_1798212400596.jpg"
+      ],
+      "stock": 11,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "sku": "CCS-JA-412",
+      "tags": [
+        "jewelry",
+        "brass",
+        "earrings",
+        "ring",
+        "ceramic dish",
+        "gift"
+      ],
+      "dimensions": "Earrings 4.5 cm drop · Dish 9 cm dia",
+      "materials": "Unlacquered solid brass, speckled stoneware",
+      "createdAt": "2026-11-25T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    },
+    {
+      "id": "prod-heirloom-gift-box",
+      "name": "Quiet Morning Artisan Gift Box",
+      "slug": "quiet-morning-artisan-gift-box",
+      "description": "Arrives in a reusable clasp-lid pine box lined with natural wood excelsior. Includes a wheel-thrown speckled espresso mug, a hand-rolled pure beeswax honeycomb pillar candle wrapped in cotton ribbon, small-batch lavender botanical soap, and dried eucalyptus.",
+      "price": 118,
+      "categoryId": "cat-handmade-gifts",
+      "images": [
+        "/src/assets/images/product_gift_box_1798212400596.jpg",
+        "/src/assets/images/product_ceramic_vase_1798212399972.jpg"
+      ],
+      "stock": 7,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": true,
+      "sku": "CCS-HG-501",
+      "tags": [
+        "gift box",
+        "candle",
+        "beeswax",
+        "mug",
+        "soap",
+        "personalized"
+      ],
+      "dimensions": "28 cm × 22 cm × 12 cm box",
+      "materials": "Stoneware, raw beeswax, olive oil soap, pine crate",
+      "createdAt": "2026-12-01T15:33:30.038Z",
+      "updatedAt": "2026-12-23T15:33:30.038Z"
+    },
+    {
+      "id": "prod-monogram-mug-set",
+      "name": "Custom Stamped Stoneware Duo",
+      "slug": "custom-stamped-stoneware-duo",
+      "description": "Made to order pair of generously proportioned morning mugs stamped beneath the handle with your chosen initials or date. Glazed in warm speckled sand inside and out for comfortable daily rituals. Include personalization notes at checkout.",
+      "price": 92,
+      "categoryId": "cat-customized",
+      "images": [
+        "/src/assets/images/product_gift_box_1798212400596.jpg",
+        "/src/assets/images/hero_craft_studio_1798212398951.jpg"
+      ],
+      "stock": 6,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "sku": "CCS-CC-602",
+      "tags": [
+        "custom",
+        "personalized",
+        "monogram",
+        "mug",
+        "wedding gift"
+      ],
+      "dimensions": "320 ml each · 9 cm H",
+      "materials": "High-fire speckled stoneware, food-safe glaze",
+      "createdAt": "2026-12-07T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    },
+    {
+      "id": "prod-pinch-ring-dish",
+      "name": "Sculpted Cream Ring Dish",
+      "slug": "sculpted-cream-ring-dish",
+      "description": "Individually pinched by hand for a softly undulating rim, leaving subtle thumbprint marks that honor its maker. A calm bedside or vanity landing place for daily rings, studs, and small keepsakes.",
+      "price": 34,
+      "categoryId": "cat-jewelry",
+      "images": [
+        "/src/assets/images/product_brass_jewelry_1798212399978.jpg",
+        "/src/assets/images/product_ceramic_vase_1798212399972.jpg"
+      ],
+      "stock": 22,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "sku": "CCS-JA-418",
+      "tags": [
+        "dish",
+        "ring holder",
+        "ceramic",
+        "bedside",
+        "gift"
+      ],
+      "dimensions": "9.5 cm Dia × 2.5 cm H",
+      "materials": "Matte glazed stoneware clay",
+      "createdAt": "2026-12-11T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    },
+    {
+      "id": "prod-terracotta-bowl",
+      "name": "Low Wheel-Thrown Table Bowl",
+      "slug": "low-wheel-thrown-table-bowl",
+      "description": "A generous wide-rimmed serving and centerpiece bowl formed in raw terracotta clay with a softly burnished interior. Pairs naturally with stone fruit, linen napkins, or seasonal botanical displays.",
+      "price": 72,
+      "categoryId": "cat-home-decor",
+      "images": [
+        "/src/assets/images/hero_craft_studio_1798212398951.jpg",
+        "/src/assets/images/product_ceramic_vase_1798212399972.jpg"
+      ],
+      "stock": 3,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "sku": "CCS-HD-114",
+      "tags": [
+        "bowl",
+        "terracotta",
+        "centerpiece",
+        "tableware",
+        "ceramic"
+      ],
+      "dimensions": "28 cm Dia × 8 cm H",
+      "materials": "Raw terracotta clay, sealed matte finish",
+      "createdAt": "2026-12-14T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    },
+    {
+      "id": "prod-custom-triptych",
+      "name": "Commissioned Earth Tone Relief Study",
+      "slug": "commissioned-earth-tone-relief-study",
+      "description": "A bespoke plaster wall piece composed to your preferred dimensions and warm neutral palette. We share studio clay swatches prior to finishing so the final artwork settles harmoniously into your room.",
+      "price": 265,
+      "categoryId": "cat-customized",
+      "images": [
+        "/src/assets/images/product_linen_art_1798212400024.jpg",
+        "/src/assets/images/hero_craft_studio_1798212398951.jpg"
+      ],
+      "stock": 0,
+      "isAvailable": false,
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "sku": "CCS-CC-615",
+      "tags": [
+        "custom",
+        "art",
+        "commission",
+        "plaster",
+        "framed"
+      ],
+      "dimensions": "Custom sizing available (base 60 × 80 cm)",
+      "materials": "Mineral lime plaster, raw pigments, white oak",
+      "createdAt": "2026-12-16T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    },
+    {
+      "id": "prod-hearth-tray-basket",
+      "name": "Natural Cord Catchall Basket",
+      "slug": "natural-cord-catchall-basket",
+      "description": "A compact decorative basket hand-coiled with tight cotton and rattan stitching. Designed for entryway keys, studio brushes, or bath linens.",
+      "price": 46,
+      "categoryId": "cat-decorative",
+      "images": [
+        "/src/assets/images/product_woven_basket_1798212399847.jpg",
+        "/src/assets/images/product_gift_box_1798212400596.jpg"
+      ],
+      "stock": 15,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "sku": "CCS-DI-219",
+      "tags": [
+        "basket",
+        "catchall",
+        "decorative",
+        "woven",
+        "entryway"
+      ],
+      "dimensions": "22 cm Dia × 14 cm H",
+      "materials": "Rattan reed, unbleached cotton rope",
+      "createdAt": "2026-12-19T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    },
+    {
+      "id": "prod-oak-gallery-frame",
+      "name": "Warm Arches Gallery Edition",
+      "slug": "warm-arches-gallery-edition",
+      "description": "A smaller companion study to our flagship plaster relief, textured by hand with concentric ochre arches and framed in sustainably sourced white oak.",
+      "price": 145,
+      "categoryId": "cat-art",
+      "images": [
+        "/src/assets/images/product_linen_art_1798212400024.jpg",
+        "/src/assets/images/product_ceramic_vase_1798212399972.jpg"
+      ],
+      "stock": 5,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": true,
+      "isBestSeller": false,
+      "sku": "CCS-AP-322",
+      "tags": [
+        "art",
+        "arches",
+        "gallery",
+        "plaster",
+        "oak"
+      ],
+      "dimensions": "35 cm W × 45 cm H",
+      "materials": "Lime plaster on birch board, white oak frame",
+      "createdAt": "2026-12-21T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    },
+    {
+      "id": "prod-housewarming-bundle",
+      "name": "Housewarming Table Keepsake Box",
+      "slug": "housewarming-table-keepsake-box",
+      "description": "Our celebratory gifting edition curated for new homes. Combines the speckled amphora vessel with botanical soap and hand-rolled beeswax candles in a keepsake timber box.",
+      "price": 154,
+      "categoryId": "cat-handmade-gifts",
+      "images": [
+        "/src/assets/images/product_gift_box_1798212400596.jpg",
+        "/src/assets/images/product_woven_basket_1798212399847.jpg"
+      ],
+      "stock": 2,
+      "isAvailable": true,
+      "isActive": true,
+      "isFeatured": false,
+      "isBestSeller": false,
+      "sku": "CCS-HG-512",
+      "tags": [
+        "gift",
+        "housewarming",
+        "bundle",
+        "beeswax",
+        "ceramic"
+      ],
+      "dimensions": "34 cm × 26 cm × 14 cm box",
+      "materials": "Stoneware, beeswax, olive oil soap, linen ribbon",
+      "createdAt": "2026-12-23T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-1001",
+      "orderNumber": "CCS-2026-1001",
+      "userId": "usr-demo-1",
+      "items": [
+        {
+          "productId": "prod-amphora-vase",
+          "name": "Speckled Terracotta Amphora Vase",
+          "image": "/src/assets/images/product_ceramic_vase_1798212399972.jpg",
+          "sku": "CCS-HD-101",
+          "unitPrice": 88,
+          "quantity": 1,
+          "lineTotal": 88
+        },
+        {
+          "productId": "prod-pinch-ring-dish",
+          "name": "Sculpted Cream Ring Dish",
+          "image": "/src/assets/images/product_brass_jewelry_1798212399978.jpg",
+          "sku": "CCS-JA-418",
+          "unitPrice": 34,
+          "quantity": 2,
+          "lineTotal": 68
+        }
+      ],
+      "customerDetails": {
+        "name": "Nadia Rahman",
+        "email": "nadia.sample@example.com",
+        "phone": "+1 (555) 234-8910",
+        "address": "418 Maple Terrace",
+        "city": "Portland",
+        "postalCode": "97205",
+        "instructions": "Leave on covered porch beside planter."
+      },
+      "subtotal": 156,
+      "deliveryCharge": 0,
+      "totalAmount": 156,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Paid",
+      "orderStatus": "Completed",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order received from storefront.",
+          "changedBy": "System",
+          "timestamp": "2026-11-21T15:33:30.038Z"
+        },
+        {
+          "status": "Confirmed",
+          "note": "Studio verified stock availability.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-11-22T15:33:30.038Z"
+        },
+        {
+          "status": "Processing",
+          "note": "Wrapped in kraft paper and excelsior.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-11-23T15:33:30.038Z"
+        },
+        {
+          "status": "Shipped",
+          "note": "Dispatched with courier.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-11-24T15:33:30.038Z"
+        },
+        {
+          "status": "Completed",
+          "note": "Delivered and payment collected.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-11-26T15:33:30.038Z"
+        }
+      ],
+      "createdAt": "2026-11-21T15:33:30.038Z",
+      "updatedAt": "2026-11-26T15:33:30.038Z"
+    },
+    {
+      "id": "ord-1002",
+      "orderNumber": "CCS-2026-1002",
+      "userId": "usr-demo-2",
+      "items": [
+        {
+          "productId": "prod-plaster-relief",
+          "name": "Arched Mineral Plaster Relief",
+          "image": "/src/assets/images/product_linen_art_1798212400024.jpg",
+          "sku": "CCS-AP-309",
+          "unitPrice": 195,
+          "quantity": 1,
+          "lineTotal": 195
+        }
+      ],
+      "customerDetails": {
+        "name": "Daniel Brooks",
+        "email": "daniel.sample@example.com",
+        "phone": "+1 (555) 892-1140",
+        "address": "92 Linden Avenue",
+        "city": "Seattle",
+        "postalCode": "98109",
+        "instructions": ""
+      },
+      "subtotal": 195,
+      "deliveryCharge": 0,
+      "totalAmount": 195,
+      "paymentMethod": "Manual Bank Transfer",
+      "paymentStatus": "Paid",
+      "orderStatus": "Completed",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order placed.",
+          "changedBy": "System",
+          "timestamp": "2026-12-04T15:33:30.038Z"
+        },
+        {
+          "status": "Confirmed",
+          "note": "Transfer receipt confirmed.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-12-05T15:33:30.038Z"
+        },
+        {
+          "status": "Processing",
+          "note": "Custom corner-crating frame.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-12-06T15:33:30.038Z"
+        },
+        {
+          "status": "Shipped",
+          "note": "Handed to fragile parcel carrier.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-12-07T15:33:30.038Z"
+        },
+        {
+          "status": "Completed",
+          "note": "Signed delivery.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-12-10T15:33:30.038Z"
+        }
+      ],
+      "createdAt": "2026-12-04T15:33:30.038Z",
+      "updatedAt": "2026-12-10T15:33:30.038Z"
+    },
+    {
+      "id": "ord-1003",
+      "orderNumber": "CCS-2026-1003",
+      "userId": "usr-demo-3",
+      "items": [
+        {
+          "productId": "prod-heirloom-gift-box",
+          "name": "Quiet Morning Artisan Gift Box",
+          "image": "/src/assets/images/product_gift_box_1798212400596.jpg",
+          "sku": "CCS-HG-501",
+          "unitPrice": 118,
+          "quantity": 1,
+          "lineTotal": 118
+        }
+      ],
+      "customerDetails": {
+        "name": "Claire Bennett",
+        "email": "claire.sample@example.com",
+        "phone": "+1 (555) 643-7721",
+        "address": "1507 Birch Lane",
+        "city": "Austin",
+        "postalCode": "78704",
+        "instructions": "Please omit price tag inside crate."
+      },
+      "subtotal": 118,
+      "deliveryCharge": 12,
+      "totalAmount": 130,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Unpaid",
+      "orderStatus": "Shipped",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Order received.",
+          "changedBy": "System",
+          "timestamp": "2026-12-19T15:33:30.038Z"
+        },
+        {
+          "status": "Confirmed",
+          "note": "Gift note prepared.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-12-20T15:33:30.038Z"
+        },
+        {
+          "status": "Processing",
+          "note": "Packed with dried lavender.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-12-21T15:33:30.038Z"
+        },
+        {
+          "status": "Shipped",
+          "note": "In transit.",
+          "changedBy": "Studio Admin",
+          "timestamp": "2026-12-23T15:33:30.038Z"
+        }
+      ],
+      "createdAt": "2026-12-19T15:33:30.038Z",
+      "updatedAt": "2026-12-23T15:33:30.038Z"
+    },
+    {
+      "id": "ord-1004",
+      "orderNumber": "CCS-2026-1004",
+      "userId": "usr-demo-1",
+      "items": [
+        {
+          "productId": "prod-rattan-basket",
+          "name": "Woven Rattan & Cotton Cord Basket",
+          "image": "/src/assets/images/product_woven_basket_1798212399847.jpg",
+          "sku": "CCS-DI-204",
+          "unitPrice": 64,
+          "quantity": 2,
+          "lineTotal": 128
+        }
+      ],
+      "customerDetails": {
+        "name": "Nadia Rahman",
+        "email": "nadia.sample@example.com",
+        "phone": "+1 (555) 234-8910",
+        "address": "418 Maple Terrace",
+        "city": "Portland",
+        "postalCode": "97205",
+        "instructions": ""
+      },
+      "subtotal": 128,
+      "deliveryCharge": 12,
+      "totalAmount": 140,
+      "paymentMethod": "Cash on Delivery",
+      "paymentStatus": "Unpaid",
+      "orderStatus": "Pending",
+      "statusHistory": [
+        {
+          "status": "Pending",
+          "note": "Awaiting studio confirmation.",
+          "changedBy": "System",
+          "timestamp": "2026-12-24T15:33:30.038Z"
+        }
+      ],
+      "createdAt": "2026-12-24T15:33:30.038Z",
+      "updatedAt": "2026-12-24T15:33:30.038Z"
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "inq-101",
+      "name": "Hannah Lindholm",
+      "email": "hannah.sample@example.com",
+      "subject": "Custom wedding gift crates (12 units)",
+      "message": "Hello, we are planning an autumn gathering and would love to know lead times for twelve stamped stoneware mug boxes.",
+      "status": "Unread",
+      "createdAt": "2026-12-23T15:33:30.038Z",
+      "updatedAt": "2026-12-23T15:33:30.038Z"
+    },
+    {
+      "id": "inq-102",
+      "name": "Omar Farooq",
+      "email": "omar.sample@example.com",
+      "subject": "Plaster relief custom dimensions",
+      "message": "Could you produce the Arched Mineral Plaster Relief in a 75 x 100 cm vertical oak frame for our dining room?",
+      "status": "Read",
+      "createdAt": "2026-12-20T15:33:30.038Z",
+      "updatedAt": "2026-12-21T15:33:30.038Z"
+    }
+  ],
+  "inventoryLogs": [
+    {
+      "id": "log-1",
+      "productId": "prod-amphora-vase",
+      "productName": "Speckled Terracotta Amphora Vase",
+      "previousStock": 15,
+      "change": -1,
+      "newStock": 14,
+      "reason": "Order CCS-2026-1001",
+      "actor": "System",
+      "createdAt": "2026-11-21T15:33:30.038Z"
+    },
+    {
+      "id": "log-2",
+      "productId": "prod-rattan-basket",
+      "productName": "Woven Rattan & Cotton Cord Basket",
+      "previousStock": 11,
+      "change": -2,
+      "newStock": 9,
+      "reason": "Order CCS-2026-1004",
+      "actor": "System",
+      "createdAt": "2026-12-24T15:33:30.038Z"
+    },
+    {
+      "id": "log-3",
+      "productId": "prod-plaster-relief",
+      "productName": "Arched Mineral Plaster Relief",
+      "previousStock": 5,
+      "change": -1,
+      "newStock": 4,
+      "reason": "Order CCS-2026-1002",
+      "actor": "System",
+      "createdAt": "2026-12-04T15:33:30.038Z"
+    }
+  ],
+  "settings": {
+    "id": "default",
+    "studioName": "Creative Craft Studio",
+    "logo": "",
+    "heroHeading": "Objects shaped slowly, meant to be lived with.",
+    "heroDescription": "Small-batch ceramics, woven vessels, hammered brass, and framed plaster art handmade in our daylight studio for warm, calm interiors.",
+    "heroImage": "/src/assets/images/hero_craft_studio_1798212398951.jpg",
+    "promoBannerText": "Complimentary studio packaging & free shipping on orders over $150",
+    "promoBannerEnabled": true,
+    "aboutStory": "Founded by a collective of ceramicists, weavers, and printmakers, Creative Craft Studio began around a single pine worktable with one quiet conviction: everyday objects should carry the gentle trace of the hands that shaped them.",
+    "aboutMission": "To bring lasting handmade homewares, art pieces, and meaningful gifts directly from our working benches to your home without factory shortcuts or fleeting trends.",
+    "aboutVision": "A slower approach to furnishing and gifting — supporting skilled independent craftspeople while cultivating enduring pieces meant to be repaired, treasured, and passed down.",
+    "aboutCraftsmanship": "Every piece begins with natural materials: iron-rich stoneware clay, rattan reed, solid unlacquered brass, pure beeswax, and mineral lime plaster. Small kiln firings and hand-finishing mean no two pieces are ever identical.",
+    "contactDetails": {
+      "email": "",
+      "phone": "",
+      "address": "",
+      "hours": "Mon – Sat, 9:30 AM – 6:00 PM"
+    },
+    "footerText": "Small-batch handmade gifts, stoneware ceramics, woven accents, and mineral plaster art.",
+    "socialLinks": {
+      "instagram": "",
+      "pinterest": "",
+      "facebook": ""
+    },
+    "deliveryCharge": 12,
+    "freeDeliveryThreshold": 150,
+    "minimumOrderAmount": 0,
+    "currency": "USD",
+    "lowStockThreshold": 5,
+    "manualPaymentEnabled": true,
+    "manualPaymentInstructions": "After placing your order, reply with your bank transfer reference and order number so our studio can verify and dispatch your parcel.",
+    "updatedAt": "2026-12-24T15:33:30.038Z"
+  },
+  "newsletterSubscribers": []
+}

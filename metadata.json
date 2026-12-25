@@ -1,0 +1,6 @@
+{
+  "name": "Creative Craft Studio",
+  "description": "Full-stack handmade crafts e-commerce storefront with customer order tracking, checkout, and administrator studio dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
