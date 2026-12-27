@@ -6,7 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
 
 export function AdminLoginPage() {
-  const { adminLogin, setupAdmin, isAdmin } = useAuth();
+  const { adminLogin, setupAdmin, isAdmin, loading: authLoading } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -21,6 +21,7 @@ export function AdminLoginPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (authLoading) return;
     if (isAdmin) {
       navigate('/admin', { replace: true });
       return;
@@ -38,7 +39,7 @@ export function AdminLoginPage() {
     return () => {
       active = false;
     };
-  }, [isAdmin, navigate]);
+  }, [authLoading, isAdmin, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

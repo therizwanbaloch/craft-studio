@@ -30,7 +30,7 @@ const ADMIN_NAV = [
 ];
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {
-  const { user, logout } = useAuth();
+  const { user, logout, sessionExpiresAt } = useAuth();
   const { settings } = useStore();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -42,8 +42,17 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       item.end ? location.pathname === item.to : location.pathname.startsWith(item.to)
     ) || ADMIN_NAV[0];
 
-  const handleLogout = () => {
-    logout();
+  const sessionExpiryLabel = React.useMemo(() => {
+    if (!sessionExpiresAt) return null;
+    const msLeft = new Date(sessionExpiresAt).getTime() - Date.now();
+    if (Number.isNaN(msLeft) || msLeft <= 0) return 'Session expiring';
+    const hrs = Math.floor(msLeft / 3600000);
+    const mins = Math.floor((msLeft % 3600000) / 60000);
+    return hrs > 0 ? `Valid for ${hrs}h ${mins}m` : `Valid for ${Math.max(1, mins)}m`;
+  }, [sessionExpiresAt]);
+
+  const handleLogout = async () => {
+    await logout();
     showToast('Signed out of administrator console.', 'info');
     navigate('/admin/login');
   };
@@ -106,6 +115,9 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
           <div className="px-2 pb-1">
             <p className="text-xs font-medium text-white truncate">{user?.name}</p>
             <p className="text-[11px] text-[#B9AEA0] truncate">{user?.email}</p>
+            {sessionExpiryLabel && (
+              <p className="text-[11px] text-[#D8B99A] mt-1 tabular-nums">{sessionExpiryLabel}</p>
+            )}
           </div>
           <Link
             to="/"

@@ -28,6 +28,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [submittingNews, setSubmittingNews] = useState(false);
+  const [bagPulse, setBagPulse] = useState(false);
+
+  React.useEffect(() => {
+    if (itemCount === 0) return;
+    setBagPulse(true);
+    const id = window.setTimeout(() => setBagPulse(false), 260);
+    return () => window.clearTimeout(id);
+  }, [itemCount]);
 
   const handleNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,7 +118,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => navigate('/cart')}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#292521] text-white text-xs font-medium hover:bg-[#A65D43] transition-colors whitespace-nowrap shrink-0"
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-sm bg-[#292521] text-white text-xs font-medium hover:bg-[#A65D43] transition-colors whitespace-nowrap shrink-0 ${
+                bagPulse ? 'animate-bag-pop bg-[#A65D43]' : ''
+              }`}
             >
               <ShoppingBag className="w-3.5 h-3.5" />
               <span className="tabular-nums">Bag ({itemCount})</span>
@@ -191,9 +201,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <p className="text-xs font-semibold tracking-wider text-[#D8B99A]">Studio Journal</p>
+            <p className="text-xs font-semibold tracking-wider text-[#D8B99A]">Newsletter</p>
             <p className="text-sm text-[#CFC5B8]">
-              Quiet notes on new kiln releases, seasonal gift editions, and open studio mornings.
+              Occasional emails when new small-batch releases go live.
             </p>
             <form onSubmit={handleNewsletter} className="flex gap-2 pt-1">
               <input

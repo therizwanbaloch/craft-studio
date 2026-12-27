@@ -1,6 +1,7 @@
 import express from 'express';
 import apiRouter from './routes/api.js';
 import { ensureDatabase } from './db.js';
+import { verifyCookieCsrf } from './middleware.js';
 
 export function createApiApp(): express.Express {
   const app = express();
@@ -25,7 +26,7 @@ export function createApiApp(): express.Express {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Vary', 'Origin');
       res.setHeader('Access-Control-Allow-Credentials', 'true');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
       res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
     }
 
@@ -57,6 +58,7 @@ export function createApiApp(): express.Express {
     }
   });
 
+  app.use('/api', verifyCookieCsrf);
   app.use('/api', apiRouter);
 
   // Return JSON 404 for unknown API endpoints instead of falling through to HTML

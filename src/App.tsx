@@ -28,9 +28,21 @@ import { AdminInventory } from './pages/admin/AdminInventory';
 import { AdminInquiries } from './pages/admin/AdminInquiries';
 import { AdminSettings } from './pages/admin/AdminSettings';
 
+function SessionLoading() {
+  return (
+    <div className="min-h-screen bg-[#FAF7F2] flex items-center justify-center px-4">
+      <div className="text-center space-y-3">
+        <div className="w-6 h-6 mx-auto rounded-full border-2 border-[#E6DDD1] border-t-[#A65D43] animate-spin" />
+        <p className="text-xs tracking-wide text-[#82776D]">Checking session…</p>
+      </div>
+    </div>
+  );
+}
+
 function RequireCustomer({ children, message }: { children: React.ReactNode; message?: string }) {
-  const { isAuthenticated, isAdmin } = useAuth();
+  const { isAuthenticated, isAdmin, loading } = useAuth();
   const location = useLocation();
+  if (loading) return <SessionLoading />;
   if (!isAuthenticated) {
     return (
       <Navigate
@@ -50,7 +62,8 @@ function RequireCustomer({ children, message }: { children: React.ReactNode; mes
 }
 
 function RequireAdmin({ children }: { children: React.ReactNode }) {
-  const { isAdmin } = useAuth();
+  const { isAdmin, loading } = useAuth();
+  if (loading) return <SessionLoading />;
   if (!isAdmin) return <Navigate to="/admin/login" replace />;
   return <>{children}</>;
 }

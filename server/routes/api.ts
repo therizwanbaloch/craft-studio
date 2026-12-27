@@ -17,6 +17,8 @@ import {
   requireAdmin,
   createRateLimiter,
   signToken,
+  setSessionCookie,
+  clearSessionCookie,
   isSafeUrl,
   slugify,
   toSafeUser,
@@ -242,8 +244,9 @@ router.post('/auth/setup-admin', authLimiter, async (req, res) => {
       return toSafeUser(user);
     });
 
-    const token = signToken(created);
-    res.status(201).json({ token, user: created });
+    const session = signToken(created);
+    setSessionCookie(req, res, session.token, created.role);
+    res.status(201).json({ token: session.token, user: created, sessionExpiresAt: session.expiresAt });
   } catch (err) {
     const msg = (err as Error).message;
     if (msg === 'ALREADY_CLAIMED') {
@@ -289,8 +292,9 @@ router.post('/auth/register', authLimiter, async (req, res) => {
       return toSafeUser(user);
     });
 
-    const token = signToken(created);
-    res.status(201).json({ token, user: created });
+    const session = signToken(created);
+    setSessionCookie(req, res, session.token, created.role);
+    res.status(201).json({ token: session.token, user: created, sessionExpiresAt: session.expiresAt });
   } catch (err) {
     if ((err as Error).message === 'EMAIL_EXISTS') {
       res.status(409).json({ error: 'An account with this email already exists.' });
@@ -325,8 +329,9 @@ router.post('/auth/login', authLimiter, async (req, res) => {
   }
 
   const safe = toSafeUser(user);
-  const token = signToken(safe);
-  res.json({ token, user: safe });
+  const session = signToken(safe);
+  setSessionCookie(req, res, session.token, safe.role);
+  res.json({ token: session.token, user: safe, sessionExpiresAt: session.expiresAt });
 });
 
 router.post('/auth/admin/login', authLimiter, async (req, res) => {
@@ -354,8 +359,14 @@ router.post('/auth/admin/login', authLimiter, async (req, res) => {
   }
 
   const safe = toSafeUser(user);
-  const token = signToken(safe);
-  res.json({ token, user: safe });
+  const session = signToken(safe);
+  setSessionCookie(req, res, session.token, safe.role);
+  res.json({ token: session.token, user: safe, sessionExpiresAt: session.expiresAt });
+});
+
+router.post('/auth/logout', (req, res) => {
+  clearSessionCookie(req, res);
+  res.json({ ok: true });
 });
 
 router.post('/auth/forgot-password', (req, res) => {
@@ -383,10 +394,12 @@ router.get('/auth/me', requireAuth, (req: AuthenticatedRequest, res) => {
   const db = getSnapshot();
   const user = db.users.find((u) => u.id === req.auth!.sub);
   if (!user || !user.isActive) {
+    clearSessionCookie(req, res);
     res.status(401).json({ error: 'Account unavailable.' });
     return;
   }
-  res.json({ user: toSafeUser(user) });
+  const sessionExpiresAt = req.auth?.exp ? new Date(req.auth.exp * 1000).toISOString() : null;
+  res.json({ user: toSafeUser(user), sessionExpiresAt });
 });
 
 router.put('/auth/profile', requireAuth, async (req: AuthenticatedRequest, res) => {
@@ -422,8 +435,9 @@ router.put('/auth/profile', requireAuth, async (req: AuthenticatedRequest, res) 
       user.updatedAt = new Date().toISOString();
       return toSafeUser(user);
     });
-    const token = signToken(updated);
-    res.json({ user: updated, token });
+    const session = signToken(updated);
+    setSessionCookie(req, res, session.token, updated.role);
+    res.json({ user: updated, token: session.token, sessionExpiresAt: session.expiresAt });
   } catch (err) {
     const msg = (err as Error).message;
     if (msg === 'EMAIL_EXISTS') {

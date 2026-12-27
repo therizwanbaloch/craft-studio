@@ -23,8 +23,10 @@ const apiBaseUrl = configuredApiUrl
 
 export const api = axios.create({
   baseURL: apiBaseUrl,
+  withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
+    'X-Requested-With': 'XMLHttpRequest',
   },
 });
 

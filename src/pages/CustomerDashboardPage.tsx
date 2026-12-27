@@ -88,7 +88,7 @@ export function CustomerDashboardPage({ initialTab = 'overview' }: CustomerDashb
           country: profile.country,
         },
       });
-      updateSession(res.data.user, res.data.token);
+      updateSession(res.data.user, res.data.token, res.data.sessionExpiresAt);
       showToast('Profile updated.');
     } catch (err) {
       showToast(getErrorMessage(err), 'error');
@@ -118,8 +118,8 @@ export function CustomerDashboardPage({ initialTab = 'overview' }: CustomerDashb
     }
   };
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     showToast('Signed out.', 'info');
     navigate('/');
   };
