@@ -1,8 +1,8 @@
 import crypto from 'crypto';
 import type { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { SafeUser, UserRole } from './types.ts';
-import { getSnapshot } from './db.ts';
+import { SafeUser, UserRole } from './types.js';
+import { getSnapshot } from './db.js';
 
 // Keep JWT secret strictly in server memory fallback if env var is unset
 const EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');

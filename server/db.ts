@@ -1,9 +1,10 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
-import { createSeedData } from './seed.ts';
+import { createSeedData } from './seed.js';
 import {
   DatabaseSnapshot,
   UserRecord,
@@ -14,7 +15,7 @@ import {
   ContactInquiryRecord,
   InventoryLogRecord,
   StoreSettingsRecord,
-} from './types.ts';
+} from './types.js';
 import {
   UserModel,
   CategoryModel,
@@ -24,14 +25,18 @@ import {
   ContactInquiryModel,
   InventoryLogModel,
   StoreSettingsModel,
-} from './models.ts';
+} from './models.js';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const BUNDLED_DATA_FILE = path.resolve(process.cwd(), 'data', 'store.json');
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'creative-craft-studio-data')
+  : path.resolve(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'store.json');
 
 let mode: 'mongo' | 'local' = 'local';
 let state: DatabaseSnapshot | null = null;
 let writeQueue: Promise<unknown> = Promise.resolve();
+let initPromise: Promise<void> | null = null;
 
 function generateId(prefix: string): string {
   return `${prefix}-${crypto.randomBytes(6).toString('hex')}`;
@@ -45,9 +50,14 @@ function loadLocalStore(): DatabaseSnapshot {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
-  if (fs.existsSync(DATA_FILE)) {
+  const sourceFile = fs.existsSync(DATA_FILE)
+    ? DATA_FILE
+    : DATA_FILE !== BUNDLED_DATA_FILE && fs.existsSync(BUNDLED_DATA_FILE)
+      ? BUNDLED_DATA_FILE
+      : null;
+  if (sourceFile) {
     try {
-      const raw = fs.readFileSync(DATA_FILE, 'utf-8');
+      const raw = fs.readFileSync(sourceFile, 'utf-8');
       const parsed = JSON.parse(raw) as DatabaseSnapshot;
       if (parsed && Array.isArray(parsed.products) && Array.isArray(parsed.categories)) {
         if (!Array.isArray(parsed.carts)) {
@@ -274,6 +284,16 @@ export async function initDatabase(): Promise<void> {
       }
     });
   }
+}
+
+export function ensureDatabase(): Promise<void> {
+  if (!initPromise) {
+    initPromise = initDatabase().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
 }
 
 export function createId(prefix: string): string {

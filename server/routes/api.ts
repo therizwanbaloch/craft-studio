@@ -9,7 +9,7 @@ import {
   hasAdminAccount,
   isEnvAdminConfigured,
   getStorageMode,
-} from '../db.ts';
+} from '../db.js';
 import {
   AuthenticatedRequest,
   optionalAuth,
@@ -20,9 +20,9 @@ import {
   isSafeUrl,
   slugify,
   toSafeUser,
-} from '../middleware.ts';
-import { CartRecord, DatabaseSnapshot, OrderStatus, PaymentMethod, PaymentStatus, InquiryStatus } from '../types.ts';
-import { CURRENCY_CODE, formatPKR } from '../currency.ts';
+} from '../middleware.js';
+import { CartRecord, DatabaseSnapshot, OrderStatus, PaymentMethod, PaymentStatus, InquiryStatus } from '../types.js';
+import { CURRENCY_CODE, formatPKR } from '../currency.js';
 
 const router = Router();
 

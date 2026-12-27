@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
-import { DatabaseSnapshot } from './types.ts';
+import { DatabaseSnapshot } from './types.js';
 
 const IMG_HERO = '/src/assets/images/hero_craft_studio_1798212398951.jpg';
 const IMG_VASE = '/src/assets/images/product_ceramic_vase_1798212399972.jpg';
